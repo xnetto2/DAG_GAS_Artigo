@@ -4,6 +4,18 @@
 
 [Leia o artigo](artigo/ARTIGO_V2.md) · [PDF](artigo/ARTIGO_V2.pdf) · [Word](artigo/ARTIGO_V2.docx) · [Notebook executado](03_avaliacao_transicao.ipynb) · [Referências](REFERENCIAS.md)
 
+
+## Versão 3 — avaliação causal e operacional (30/12/2026)
+
+A V3 amplia os diagnósticos de DAG, pareamento e diferenças-em-diferenças, inclui placebos temporais e permutações exploratórias, e compara o desempenho operacional após a implantação nas 27 capitais. A melhora do balanceamento observado não elimina as ameaças à identificação causal.
+
+- [Artigo em Markdown](V3/ARTIGO_V3.md) · [PDF](V3/ARTIGO_V3.pdf) · [Word](V3/ARTIGO_V3.docx)
+- [Notebook executado](V3/04_avaliacao_causal_operacional_V3.ipynb) · [Abrir no Colab](https://colab.research.google.com/github/xnetto2/DAG_GAS_Artigo/blob/artigo-v3/V3/04_avaliacao_causal_operacional_V3.ipynb)
+- [Instruções de reprodução](V3/README.md) · [Validação](V3/RELATORIO_VALIDACAO_V3.md) · [Nota metodológica](V3/NOTA_METODOLOGICA_V3.md)
+- [Scripts](V3/scripts/) · [Tabelas](V3/tabelas/) · [Figuras](V3/figuras/) · [Diagnósticos](V3/diagnosticos/)
+
+A V2 permanece preservada; as seções abaixo descrevem aquela versão.
+
 ## O que mudou de 2025 para 2026?
 
 | Indicador | Auxílio Gás (2025) | Gás do Povo (2026) |

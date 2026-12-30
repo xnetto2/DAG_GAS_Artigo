@@ -1,0 +1,62 @@
+{
+  "painel_linhas": 334260,
+  "municipios": 5571,
+  "vis_linhas": 61314,
+  "vis_arquivos": 27,
+  "capitais": 27,
+  "tratadas": 10,
+  "pib_anos_observados": [
+    2021
+  ],
+  "suporte_C10": {
+    "tratadas": 4,
+    "controles": 8
+  },
+  "suporte": {
+    "inferior": 0.15555069050534304,
+    "superior": 0.699025127306881,
+    "tratadas": 6,
+    "controles": 8
+  },
+  "gct_max_diferenca_taxa_pp": {
+    "2025": 7.105427357601002e-15,
+    "2026": 7.105427357601002e-15
+  },
+  "expansao_v2": {
+    "n": 5568,
+    "crescimento": 5544,
+    "estabilidade": 1,
+    "retracao": 23,
+    "cresce4": 4482,
+    "cai4": 8,
+    "duplicou": 3986,
+    "triplicou": 2673
+  },
+  "expansao_reconstruida": true,
+  "nacional_media_2025": 5222849.5,
+  "nacional_media_2026": 14807095.75,
+  "nacional_expansao_pct": 183.5060774774383,
+  "placebo_original_reproduzido": {
+    "inicio": "2025-08-01",
+    "fim": "2025-10-01",
+    "estimativa": -0.705494739643666,
+    "ic95_inf": -3.7802566795324166,
+    "ic95_sup": 2.3692672002450843,
+    "p": 0.6529211807484261,
+    "n_capitais": 27
+  },
+  "permutacao": {
+    "observado": -1.7362176983801438,
+    "fracao_extrema": 0.0973902609739026,
+    "n": 10000
+  },
+  "versoes": {
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "statsmodels": "0.14.6",
+    "matplotlib": "3.10.8"
+  }
+}
