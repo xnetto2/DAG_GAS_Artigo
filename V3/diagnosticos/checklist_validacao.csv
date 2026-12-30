@@ -1,0 +1,23 @@
+verificacao,resultado
+Painel 5.571 x 60,OK
+27 arquivos estaduais e 61.314 registros VIS,OK
+"27 capitais, 10 antecipadas",OK
+PIB efetivamente utilizado de 2021,OK
+Amostra comum e decomposição dos municípios,OK
+Expansão e persistência reconstruídas,OK
+Médias nacionais reconciliadas,OK
+GCT reproduzido por junção independente,OK
+GCT e distância P90-P10 reproduzidos,OK
+"SMD máximo menor que 0,10 em C=10",OK
+Nenhum PSM satisfaz os cinco critérios de balanceamento,OK
+Suporte restrito nos dois modelos,OK
+DiD original reproduzido,OK
+Cinco janelas placebo válidas e uma indisponível,OK
+Nenhum placebo significativo após Holm,OK
+10.000 permutações e fração extrema reconciliada,OK
+Dez competências para cada grupo e método,OK
+Diferença operacional é a subtração das médias,OK
+Vantagem média de retiradas em C=10,OK
+DiD da cobertura harmonizada: contraste e IC coerentes,OK
+Nove figuras produzidas,OK
+30 arquivos identificados por SHA-256,OK

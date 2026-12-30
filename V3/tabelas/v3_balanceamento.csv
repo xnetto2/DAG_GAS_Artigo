@@ -1,0 +1,71 @@
+metodo,covariavel,smd
+Bruto,log_populacao,1.0125349179454122
+Bruto,cadunico_por_mil_hab,0.07765892201926859
+Bruto,aux_cobertura_media,0.6815070029115097
+Bruto,aux_pct_feminino_pre,-0.4242841495996156
+Bruto,log_pib_per_capita,-0.4063539476383942
+Overlap C=1,log_populacao,0.3134434364620496
+Overlap C=1,cadunico_por_mil_hab,0.06482304166459578
+Overlap C=1,aux_cobertura_media,0.22119053602826788
+Overlap C=1,aux_pct_feminino_pre,-0.17980673542694156
+Overlap C=1,log_pib_per_capita,-0.2655803995577249
+PSM V2 (filtragem após otimização),log_populacao,-0.6316536967496734
+PSM V2 (filtragem após otimização),cadunico_por_mil_hab,0.7605944458310233
+PSM V2 (filtragem após otimização),aux_cobertura_media,0.23013944728107255
+PSM V2 (filtragem após otimização),aux_pct_feminino_pre,0.8390298545371294
+PSM V2 (filtragem após otimização),log_pib_per_capita,-1.0642271718419372
+Overlap C=0.1,log_populacao,0.755567902069436
+Overlap C=0.1,cadunico_por_mil_hab,0.12228048318463679
+Overlap C=0.1,aux_cobertura_media,0.5234210186897856
+Overlap C=0.1,aux_pct_feminino_pre,-0.34474256223412325
+Overlap C=0.1,log_pib_per_capita,-0.44568246401476563
+Overlap C=10,log_populacao,0.06020264379708697
+Overlap C=10,cadunico_por_mil_hab,0.008841780330239062
+Overlap C=10,aux_cobertura_media,0.041265324684118566
+Overlap C=10,aux_pct_feminino_pre,-0.03573747107136768
+Overlap C=10,log_pib_per_capita,-0.062369184909876765
+PSM 0.1 sem reposição,log_populacao,-1.194679279985194
+PSM 0.1 sem reposição,cadunico_por_mil_hab,-0.7685303819274861
+PSM 0.1 sem reposição,aux_cobertura_media,0.8289650369582481
+PSM 0.1 sem reposição,aux_pct_feminino_pre,0.07948703885088394
+PSM 0.1 sem reposição,log_pib_per_capita,-0.6952335952269139
+PSM 0.1 com reposição,log_populacao,-1.194679279985194
+PSM 0.1 com reposição,cadunico_por_mil_hab,-0.7685303819274861
+PSM 0.1 com reposição,aux_cobertura_media,0.8289650369582481
+PSM 0.1 com reposição,aux_pct_feminino_pre,0.07948703885088394
+PSM 0.1 com reposição,log_pib_per_capita,-0.6952335952269139
+PSM 0.2 sem reposição,log_populacao,-0.9168726510310943
+PSM 0.2 sem reposição,cadunico_por_mil_hab,-0.0064295604628999406
+PSM 0.2 sem reposição,aux_cobertura_media,1.1696101123785845
+PSM 0.2 sem reposição,aux_pct_feminino_pre,0.6029239095059732
+PSM 0.2 sem reposição,log_pib_per_capita,-0.3818246029141607
+PSM 0.2 com reposição,log_populacao,-0.9815142607009388
+PSM 0.2 com reposição,cadunico_por_mil_hab,0.315626157126238
+PSM 0.2 com reposição,aux_cobertura_media,0.6130575889017507
+PSM 0.2 com reposição,aux_pct_feminino_pre,0.47751102598568507
+PSM 0.2 com reposição,log_pib_per_capita,-0.7848278720084343
+PSM 0.25 sem reposição,log_populacao,-0.9168726510310943
+PSM 0.25 sem reposição,cadunico_por_mil_hab,-0.0064295604628999406
+PSM 0.25 sem reposição,aux_cobertura_media,1.1696101123785845
+PSM 0.25 sem reposição,aux_pct_feminino_pre,0.6029239095059732
+PSM 0.25 sem reposição,log_pib_per_capita,-0.3818246029141607
+PSM 0.25 com reposição,log_populacao,-0.8917639620659298
+PSM 0.25 com reposição,cadunico_por_mil_hab,0.7797559269429478
+PSM 0.25 com reposição,aux_cobertura_media,0.45476447320683505
+PSM 0.25 com reposição,aux_pct_feminino_pre,0.7903282720030894
+PSM 0.25 com reposição,log_pib_per_capita,-0.9835853874093826
+PSM 0.3 sem reposição,log_populacao,-0.5430058584571473
+PSM 0.3 sem reposição,cadunico_por_mil_hab,0.4105346066601446
+PSM 0.3 sem reposição,aux_cobertura_media,0.5879064013695019
+PSM 0.3 sem reposição,aux_pct_feminino_pre,0.41863173794799513
+PSM 0.3 sem reposição,log_pib_per_capita,-0.4027558891740185
+PSM 0.3 com reposição,log_populacao,-0.8917639620659298
+PSM 0.3 com reposição,cadunico_por_mil_hab,0.7797559269429478
+PSM 0.3 com reposição,aux_cobertura_media,0.45476447320683505
+PSM 0.3 com reposição,aux_pct_feminino_pre,0.7903282720030894
+PSM 0.3 com reposição,log_pib_per_capita,-0.9835853874093826
+Mahalanobis + caliper 0.2,log_populacao,0.5131007855209803
+Mahalanobis + caliper 0.2,cadunico_por_mil_hab,-0.07488302679791455
+Mahalanobis + caliper 0.2,aux_cobertura_media,0.3309577671295784
+Mahalanobis + caliper 0.2,aux_pct_feminino_pre,0.1460206343334821
+Mahalanobis + caliper 0.2,log_pib_per_capita,0.596341664523833
