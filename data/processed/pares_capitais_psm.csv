@@ -1,0 +1,11 @@
+﻿tratado_codigo,tratado_capital,controle_codigo,controle_capital,distancia_logit,dentro_caliper
+1501402,Belém,1600303,Macapá,1.7614299207711837,False
+2211001,Teresina,2800308,Aracaju,2.1480565646077414,False
+2304400,Fortaleza,2507507,João Pessoa,2.1854239447726767,False
+2408102,Natal,5002704,Campo Grande,2.257564212787738,False
+2611606,Recife,2111300,São Luís,2.078151900887935,False
+2927408,Salvador,1200401,Rio Branco,1.9102914713862775,False
+3106200,Belo Horizonte,3304557,Rio de Janeiro,0.7340364352847544,False
+3550308,São Paulo,2704302,Maceió,1.5853952063943508,False
+4314902,Porto Alegre,4106902,Curitiba,0.19171745748404512,True
+5208707,Goiânia,5300108,Brasília,0.2133964592454558,True

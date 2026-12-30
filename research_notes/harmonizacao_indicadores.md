@@ -1,0 +1,2 @@
+﻿# Harmonização
+CSV do Auxílio Gás em Latin-1: código de seis posições ligado ao prefixo IBGE. Vales e retiradas são fluxos distintos do estoque de beneficiários. Sem imputação. Abril/2025 sem CadÚnico: taxas médias apenas em junho, agosto e outubro nos dois anos. Unidade de ponderação: município. Sensibilidade: manter o cadastro de outubro de 2025 fixo. São Felipe D'Oeste e Três Arroios têm base zero; o segundo também não tem abril/2026. Boa Esperança do Norte não tem base observada. Consultar outputs/diagnosticos/v2_exclusoes.csv.

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Ondas de implantação do Gás do Povo</title>
+<style>
+@page { size: A4; margin: 2.3cm 2.1cm 2.2cm 2.4cm; }
+html { font-size: 11pt; }
+body {
+  font-family: "Times New Roman", Georgia, serif;
+  line-height: 1.42;
+  color: #161616;
+  max-width: 17cm;
+  margin: 0 auto;
+  text-align: justify;
+  hyphens: auto;
+}
+h1 { font-size: 17pt; text-align: center; line-height: 1.2; margin: 0 0 18pt; }
+h2 { font-size: 13pt; margin: 18pt 0 8pt; page-break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 14pt 0 6pt; page-break-after: avoid; }
+p { margin: 0 0 8pt; orphans: 3; widows: 3; }
+ul, ol { margin-top: 4pt; margin-bottom: 8pt; }
+li { margin-bottom: 3pt; }
+strong { font-weight: 700; }
+img { display: block; max-width: 100%; max-height: 16cm; margin: 12pt auto 5pt; page-break-inside: avoid; }
+p:has(> img) { page-break-inside: avoid; margin-bottom: 3pt; }
+pre { font-family: "Courier New", monospace; font-size: 8.5pt; line-height: 1.25;
+      border: 1px solid #aaa; background: #f7f7f7; padding: 8pt; white-space: pre-wrap;
+      page-break-inside: avoid; }
+blockquote { margin: 8pt 0 8pt 18pt; color: #333; }
+a { color: #164f78; text-decoration: none; }
+.math { text-align: center; font-style: italic; margin: 10pt 0; }
+body > p:first-of-type { text-align: center; }
+@media print {
+  a { color: #161616; }
+  h2 { break-after: avoid; }
+}
+</style></head>
+<body><h1>Ondas de implantação do Gás do Povo: uma análise com DAG, escore de propensão e diferenças-em-diferenças</h1>
+<p><strong>Minuta inicial — versão de trabalho</strong></p>
+<h2>Resumo</h2>
+<p>Este artigo examina as possibilidades e os limites da identificação causal na implantação do Programa Gás do Povo. A estratégia empírica explora duas ondas administrativas: a concessão antecipada em dez capitais, iniciada em novembro de 2025, e a incorporação das demais dezessete capitais em janeiro de 2026. Construiu-se um painel municipal mensal que integra registros do VIS DATA, do Portal da Transparência, do Cadastro Único, do antigo Auxílio Gás, do Instituto Brasileiro de Geografia e Estatística e de documentos administrativos do Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome. Um diagrama causal orientou a seleção de covariáveis anteriores ao tratamento. Estimou-se, então, o escore de propensão à participação na primeira onda e avaliaram-se suporte comum, balanceamento e viabilidade de uma especificação de diferenças-em-diferenças. Os diagnósticos revelam sobreposição limitada: apenas seis das dez capitais antecipadas pertencem ao suporte comum e o pareamento por caliper conserva somente dois pares. Embora o DiD ponderado registre aumento imediato de emissões e retiradas, o contraste captura primordialmente a abertura administrativa do programa, sem pré-tendências observáveis do mesmo desfecho. Conclui-se que o desenho é informativo para avaliar a implantação operacional, mas insuficiente para sustentar, isoladamente, uma interpretação causal substantiva.</p>
+<p><strong>Palavras-chave:</strong> inferência causal; políticas públicas; Gás do Povo; escore de propensão; diferenças-em-diferenças; DAG.</p>
+<h2>1 Introdução</h2>
+<p>A avaliação de políticas públicas não se exaure na constatação de que determinada intervenção foi executada, alcançou certo contingente populacional ou mobilizou recursos orçamentários. Seu propósito analítico mais exigente consiste em discernir o que teria ocorrido às unidades beneficiárias na ausência da política, isto é, em construir um contrafactual empiricamente plausível. Tal exigência distingue o monitoramento administrativo da avaliação de impacto e impede que a mera sucessão temporal entre intervenção e resultado seja convertida, sem mediações, em causalidade (GERTLER et al., 2018; BRASIL, 2018).</p>
+<p>O Programa Gás do Povo oferece um caso particularmente instrutivo. A política foi implementada por etapas, inicialmente em dez capitais, posteriormente nas demais capitais e, em seguida, em quase todo o território nacional. À primeira vista, essa cronologia parece fornecer a variação temporal e geográfica necessária a um desenho de diferenças-em-diferenças. A aparência, contudo, é enganosa: a seleção das primeiras capitais não foi aleatória; a janela exclusiva de exposição foi curta; os desfechos específicos do novo programa inexistiam antes de sua criação; e a transição do antigo Auxílio Gás envolveu transformação substancial do mecanismo de entrega do benefício.</p>
+<p>O problema de pesquisa pode, portanto, ser formulado nos seguintes termos: <strong>em que medida as ondas administrativas de implantação do Gás do Povo permitem estimar, mediante escore de propensão e diferenças-em-diferenças, o efeito da concessão antecipada sobre a implementação operacional do programa nas capitais brasileiras?</strong> A pergunta é intencionalmente circunscrita. Não se pretende inferir, com os dados disponíveis, efeitos sobre segurança alimentar, pobreza energética ou bem-estar familiar. O objeto imediato é a oferta antecipada e sua manifestação nos registros de emissão e retirada de vales.</p>
+<p>A hipótese de trabalho é dupla. Primeiro, espera-se que a abertura administrativa produza incremento mecânico e imediato de emissões e retiradas nas capitais antecipadas. Segundo, conjectura-se que a composição não aleatória das ondas e a exiguidade da janela temporal comprometam a interpretação desse incremento como efeito causal generalizável. O artigo, assim, não utiliza métodos quase-experimentais como ornamento formal; emprega-os como instrumentos de auditoria da própria identificação.</p>
+<p>As contribuições são três. A primeira é substantiva: reconstrói-se, com granularidade municipal e mensal, a implantação do Gás do Povo. A segunda é metodológica: um DAG explicita as relações entre seleção administrativa, capacidade estatal, condições socioeconômicas, infraestrutura comercial, emissão e retirada. A terceira é epistemológica: demonstra-se que a reprovação dos pressupostos de um desenho causal constitui resultado científico relevante, preferível à produção de uma estimativa precisa para um contrafactual implausível.</p>
+<h2>2 Contexto institucional e implantação do Gás do Povo</h2>
+<p>O Gás do Povo sucedeu o Programa Auxílio Gás dos Brasileiros, mas não representa mera continuidade nominal. A política anterior operava, predominantemente, por transferência monetária periódica; o novo arranjo passou a estruturar a concessão de vales destinados à retirada de botijões em revendas credenciadas. A mudança alcançou a unidade do benefício, a periodicidade, a infraestrutura de execução e o próprio significado dos indicadores administrativos. Por essa razão, séries do Auxílio Gás e do Gás do Povo não podem ser concatenadas como se medissem um desfecho invariável.</p>
+<p>Documentos oficiais indicam que a primeira concessão ocorreu em 24 de novembro de 2025, em Belém, Belo Horizonte, Fortaleza, Goiânia, Natal, Porto Alegre, Recife, Salvador, São Paulo e Teresina. Em 26 de janeiro de 2026, a concessão alcançou as demais dezessete capitais. Em fevereiro, a migração de beneficiários do programa anterior promoveu expansão quase nacional; a etapa seguinte passou a depender também da existência de revenda credenciada no município (BRASIL, 2025; BRASIL, 2026).</p>
+<p>Os registros municipais do VIS DATA corroboram essa cronologia. Há dez municípios com informação em novembro de 2025, 27 em janeiro de 2026, 5.569 em fevereiro, 5.570 em março e a totalidade dos 5.571 municípios a partir de maio. A Figura 1 evidencia que o processo não corresponde a uma adoção municipal gradual, distribuída por numerosas coortes, mas a poucas ondas de grande amplitude.</p>
+<p><img alt="Figura 1 — Municípios com registro no VIS DATA por competência" src="../outputs/figuras/ondas_implantacao_municipios.png"></p>
+<p><strong>Figura 1 — Ondas administrativas de implantação do Gás do Povo.</strong> Fonte: elaboração própria com dados do VIS DATA/MDS. Nota: dezembro de 2025 não consta da série disponibilizada; ausência de publicação não foi recodificada como zero.</p>
+<p>Essa configuração restringe os desenhos possíveis. Fora das capitais, a quase simultaneidade da expansão elimina rapidamente o conjunto de municípios ainda não tratados. Nas capitais, subsiste um contraste administrativamente definido entre dez unidades antecipadas e dezessete unidades posteriores. É sobre esse contraste — limitado, porém observável — que recai a presente investigação.</p>
+<h2>3 Referencial teórico e trabalhos relacionados</h2>
+<h3>3.1 Inferência causal orientada por DAG</h3>
+<p>Diagramas acíclicos direcionados constituem uma linguagem explícita para representar hipóteses causais, identificar caminhos de confundimento e distinguir variáveis anteriores ao tratamento de mediadores e colisores (GREENLAND; PEARL; ROBINS, 1999; PEARL, 2009; FACURE, [s. d.]). No caso estudado, a participação na primeira onda pode ter sido influenciada por porte populacional, capacidade administrativa, infraestrutura logística, cobertura preexistente do Auxílio Gás e condições socioeconômicas. Esses mesmos fatores são capazes de afetar a emissão e a retirada dos vales.</p>
+<p>O DAG conceitual adotado pode ser sintetizado pelas seguintes relações:</p>
+<pre><code class="language-text">Porte, pobreza, capacidade administrativa e logística
+              ├──────────────► seleção da primeira onda
+              │                         │
+              │                         ▼
+              └──────────────► emissão de vales ───► retirada
+                                           │               ▲
+Rede de revendas prévia ───────────────────┴───────────────┘
+Seleção/elegibilidade familiar ────────────► emissão e retirada
+Implantação ─► expansão posterior da rede ─► retirada
+</code></pre>
+<p>A rede de revendas ilustra a importância da temporalidade. Se medida antes da política, pode atuar como causa comum da seleção e da utilização. Se expandida em resposta à implantação, torna-se mediadora e não deve integrar automaticamente o conjunto de ajuste. De modo semelhante, restringir a análise às famílias que retiraram o vale condicionaria a amostra a um evento afetado tanto pela oferta quanto pela necessidade familiar, com potencial viés de seleção por colisor (COLE et al., 2010).</p>
+<h3>3.2 Escore de propensão, suporte comum e balanceamento</h3>
+<p>O escore de propensão é a probabilidade condicional de tratamento dadas as covariáveis observadas. Sob intercambialidade condicional e positividade, seu uso pode tornar comparáveis as distribuições observadas dos grupos (ROSENBAUM; RUBIN, 1983). A estimação do escore, todavia, não substitui o diagnóstico do desenho. Poder preditivo elevado não constitui objetivo; importam a sobreposição das probabilidades e o balanceamento das covariáveis (AUSTIN, 2011; STUART, 2010).</p>
+<p>Quando a sobreposição é limitada, o descarte de unidades altera a população à qual se refere o efeito estimado, e pesos extremos amplificam instabilidade e dependência de modelo (CRUMP et al., 2009). A ponderação por sobreposição atribui maior peso às unidades cuja condição de tratamento era menos determinística, concentrando a inferência na população de maior comparabilidade (LI; MORGAN; ZASLAVSKY, 2018). Ainda assim, nenhum procedimento estatístico cria contrafactuais onde os dados não contêm unidades substantivamente semelhantes. Ademais, o pareamento baseado apenas na proximidade do escore pode piorar o equilíbrio multivariado, razão pela qual o balanceamento deve ser diretamente verificado (KING; NIELSEN, 2019).</p>
+<h3>3.3 Diferenças-em-diferenças e adoção escalonada</h3>
+<p>O método de diferenças-em-diferenças compara a mudança temporal do grupo tratado à mudança observada em um grupo de comparação. Sua interpretação causal depende, entre outras condições, de que os resultados potenciais não tratados evoluíssem paralelamente na ausência da intervenção (CUNNINGHAM, 2021; HUNTINGTON-KLEIN, 2022). Em contextos de adoção escalonada, estimadores convencionais de efeitos fixos bidirecionais podem combinar comparações inadequadas entre unidades tratadas em momentos distintos e produzir ponderações de interpretação adversa (GOODMAN-BACON, 2021; CALLAWAY; SANT’ANNA, 2021; SUN; ABRAHAM, 2021).</p>
+<p>A literatura recente também recomenda cautela com pré-testes de tendências paralelas. A ausência de significância estatística pode refletir baixa potência, sobretudo quando há poucas unidades tratadas, e não equivalência substantiva das trajetórias (ROTH, 2022; ROTH et al., 2023). Com somente dez capitais na primeira onda, a inferência convencional clusterizada permanece frágil e deveria, em análises confirmatórias, ser acompanhada de procedimentos próprios para poucos grupos tratados (CONLEY; TABER, 2011; FERMAN; PINTO, 2019).</p>
+<h2>4 Dados e construção da base analítica</h2>
+<h3>4.1 Fontes e unidade de análise</h3>
+<p>A base analítica foi construída na unidade município–competência e reúne cinco conjuntos principais:</p>
+<ol>
+<li>registros de retiradas e pagamentos do Portal da Transparência/CGU;</li>
+<li>famílias beneficiárias, pessoas beneficiárias, vales emitidos e valores disponibilizados pelo VIS DATA/MDS;</li>
+<li>histórico municipal do Auxílio Gás e do Cadastro Único;</li>
+<li>população e produto interno bruto municipal do IBGE;</li>
+<li>atos, informes e planilhas administrativas sobre as ondas de concessão e a disponibilidade de revendas.</li>
+</ol>
+<p>O painel principal contém 334.260 observações, correspondentes a 5.571 municípios e 60 competências entre dezembro de 2021 e novembro de 2026. A extração municipal do VIS DATA acrescenta 61.314 registros distribuídos por 13 competências, de novembro de 2025 a dezembro de 2026. As somas municipais foram reconciliadas integralmente com os totais nacionais da plataforma. Ausências de publicação foram preservadas como valores nulos, em vez de convertidas arbitrariamente em zeros.</p>
+<h3>4.2 Tratamento, grupos de comparação e desfechos</h3>
+<p>O tratamento é a participação na primeira onda administrativa de concessão, iniciada em 24 de novembro de 2025. O grupo tratado contém dez capitais; o grupo de comparação contém as dezessete capitais incorporadas em 26 de janeiro de 2026. O estimando ideal seria o efeito médio, entre as capitais antecipadas, da oferta precoce sobre a implantação operacional durante a janela anterior à segunda onda:</p>
+<div class="math">ATT<sub>early</sub> = E[Y<sub>it</sub>(1) − Y<sub>it</sub>(0) | Early<sub>i</sub> = 1].</div>
+
+<p>Os desfechos são: (a) famílias com vale emitido por mil famílias cadastradas no CadÚnico; e (b) retiradas por mil famílias cadastradas. Eles medem etapas operacionais distintas. Emissão representa concessão administrativa; retirada depende adicionalmente de informação, necessidade, acesso à revenda e decisão familiar. A razão entre retiradas e emissões na mesma competência não é uma taxa final de utilização, pois um vale pode ser retirado posteriormente.</p>
+<h3>4.3 Covariáveis pré-tratamento</h3>
+<p>O escore foi estimado com cinco covariáveis anteriores a 24 de novembro de 2025: logaritmo da população, famílias do CadÚnico por mil habitantes, cobertura média pregressa do Auxílio Gás, proporção de responsáveis familiares femininas e logaritmo do PIB per capita. A escolha foi orientada pelo DAG e pela disponibilidade uniforme para as 27 capitais. Não foram incluídas medidas posteriores da rede credenciada, por sua possível condição de mediador.</p>
+<h2>5 Estratégia empírica</h2>
+<h3>5.1 Modelo de escore e ponderação</h3>
+<p>Estimou-se uma regressão logística regularizada para a probabilidade de uma capital integrar a primeira onda:</p>
+<div class="math">e(X<sub>i</sub>) = P(Early<sub>i</sub> = 1 | X<sub>i</sub>).</div>
+
+<p>Foram avaliados: intervalo de suporte comum, pareamento ótimo sem reposição no logit do escore, caliper de 0,2 desvio-padrão e ponderação por sobreposição. Para as tratadas, o peso de sobreposição é 1 − e(X<sub>i</sub>); para os controles, e(X<sub>i</sub>). O critério de balanceamento foi a diferença média padronizada absoluta, com referência de 0,10.</p>
+<h3>5.2 Diferenças-em-diferenças de curta duração</h3>
+<p>O exercício de DiD compara outubro e novembro de 2025:</p>
+<div class="math">Y<sub>it</sub> = α + β Early<sub>i</sub> + γ Post<sub>t</sub> + δ(Early<sub>i</sub> × Post<sub>t</sub>) + ε<sub>it</sub>.</div>
+
+<p>O coeficiente δ é estimado por mínimos quadrados ponderados, com pesos de sobreposição e erros-padrão agrupados no município. A especificação deve ser entendida como diagnóstico operacional. Em outubro, emissões e retiradas do novo programa são zeros estruturais; em novembro, somente as capitais antecipadas podem registrar valores positivos. Consequentemente, o contraste não observa uma trajetória prévia do mesmo desfecho.</p>
+<h3>5.3 Placebos e critérios de validade</h3>
+<p>Como verificação auxiliar, empregou-se a cobertura do Auxílio Gás para testar diferenças entre agosto e outubro de 2025 e inclinações diferenciais no período anterior. Trata-se de um placebo imperfeito, pois o programa precedente possuía desenho institucional distinto. Foram definidos três critérios para uma interpretação causal mais forte: suporte substantivo, balanceamento pós-ajuste e pré-períodos comparáveis do mesmo desfecho. A reprovação de qualquer critério limita o resultado à implantação operacional observada.</p>
+<h2>6 Resultados</h2>
+<h3>6.1 Suporte comum</h3>
+<p>A distribuição dos escores revela separação considerável entre as ondas. Das dez capitais antecipadas, apenas seis situam-se no intervalo de suporte comum; entre as dezessete capitais posteriores, oito permanecem nesse intervalo. A Figura 2 mostra que a participação precoce não se assemelha a uma designação quase aleatória entre capitais observacionalmente equivalentes.</p>
+<p><img alt="Figura 2 — Distribuição dos escores de propensão" src="../outputs/figuras/pscore_capitais.png"></p>
+<p><strong>Figura 2 — Distribuição do escore de propensão e suporte comum.</strong> Fonte: elaboração própria. Nota: o escore modela a participação nas dez capitais da primeira onda com covariáveis pré-tratamento.</p>
+<p>Com caliper de 0,2 desvio-padrão do logit, somente dois pares foram conservados: Porto Alegre–Curitiba e Goiânia–Brasília. A contração da amostra não seria, por si só, impeditiva, mas os pares remanescentes apresentaram desequilíbrio elevado. A amostra pareada tampouco representa o conjunto das dez capitais tratadas, modificando substancialmente o estimando.</p>
+<h3>6.2 Balanceamento</h3>
+<p>O maior valor absoluto da diferença média padronizada foi 1,01 antes do ajuste. A ponderação por sobreposição o reduziu para 0,30, enquanto o pareamento o elevou para 2,74. Como se observa na Figura 3, nenhuma estratégia alcançou o patamar de 0,10 em todas as covariáveis.</p>
+<p><img alt="Figura 3 — Love plot do balanceamento" src="../outputs/figuras/love_plot_capitais.png"></p>
+<p><strong>Figura 3 — Balanceamento das covariáveis antes e depois do ajuste.</strong> Fonte: elaboração própria. Nota: a linha tracejada indica |SMD| = 0,10; valores inferiores representam melhor balanceamento.</p>
+<p>O resultado é metodologicamente eloquente. O pareamento não apenas desperdiçou a maior parte da informação, como agravou a comparabilidade multivariada. A ponderação por sobreposição mostrou desempenho superior, mas insuficiente para reivindicar intercambialidade condicional. Assim, as estimativas ponderadas referem-se, quando muito, a uma população de capitais marginalmente comparáveis e permanecem vulneráveis a confundimento residual.</p>
+<h3>6.3 DiD operacional</h3>
+<p>O DiD ponderado estimou aumento de 222,0 vales emitidos por mil famílias do CadÚnico, com intervalo de confiança de 95% entre 175,1 e 268,8. Para retiradas, a estimativa foi de 157,6 por mil, com intervalo entre 113,6 e 201,7. A Figura 4 evidencia, contudo, a natureza peculiar do contraste: ambos os grupos partem de zero estrutural, e somente o grupo administrativamente habilitado pode apresentar resultado positivo em novembro.</p>
+<p><img alt="Figura 4 — Contraste operacional entre outubro e novembro" src="../outputs/figuras/did_operacional_capitais.png"></p>
+<p><strong>Figura 4 — Médias ponderadas de emissões e retiradas nas capitais.</strong> Fonte: elaboração própria. Nota: médias obtidas por ponderação de sobreposição; o pré-período contém zeros estruturais porque o novo programa ainda não operava.</p>
+<p>O placebo com a cobertura do Auxílio Gás entre agosto e outubro de 2025 produziu estimativa de −0,71 e valor de (p=0{,}653). A inclinação diferencial anterior foi de −0,09 por bimestre, com (p=0{,}930). Esses resultados não indicam divergência anterior detectável, mas não confirmam tendências paralelas: a amostra é diminuta, o poder estatístico é reduzido e o desfecho pertence a uma política distinta.</p>
+<h2>7 Discussão</h2>
+<p>Os resultados sustentam duas proposições que, embora aparentemente contraditórias, são complementares. A primeira é que a implantação antecipada produziu inequívoco efeito administrativo de primeira etapa: onde a concessão foi aberta, vales foram emitidos e retirados. A segunda é que os dados não permitem separar adequadamente esse fato institucional do contrafactual relevante — o que teria ocorrido, no mesmo período, nas dez capitais caso não tivessem sido escolhidas.</p>
+<p>O coeficiente de DiD quantifica a abertura, mas não restaura comparabilidade. Seu pré-período não contém variação informativa do desfecho; contém a inexistência do programa. A hipótese de tendências paralelas torna-se, nesse contexto, largamente não testável. Ademais, o suporte comum limitado sugere que as capitais antecipadas foram selecionadas por características observáveis e, plausivelmente, não observáveis relacionadas à capacidade de implantação.</p>
+<p>Essa constatação impede que a estimativa seja descrita como efeito do programa sobre acesso ao gás ou condições de vida. Tampouco autoriza generalização para municípios não capitais, cuja escala, infraestrutura e capacidade administrativa diferem substancialmente. O resultado pode, entretanto, ser interpretado como medida do impulso operacional imediato associado à concessão antecipada, desde que essa formulação seja acompanhada das ressalvas sobre seleção e zeros estruturais.</p>
+<p>A contribuição mais ampla reside na demonstração de que o DAG, o escore de propensão e o DiD desempenham funções encadeadas, mas distintas. O DAG disciplina a escolha do conjunto de ajuste; o escore revela a fragilidade da positividade; o DiD expõe a insuficiência temporal do contrafactual. Nenhum deles, isoladamente ou em conjunto, legitima uma interpretação que o desenho institucional não suporta.</p>
+<h2>8 Limitações e ameaças à validade</h2>
+<p>Primeiro, a regra de escolha das dez capitais iniciais não foi integralmente documentada. Covariáveis não observadas, como preparação logística, acordos administrativos ou disponibilidade prévia de revendas, podem ter determinado simultaneamente a seleção e a capacidade de gerar emissões e retiradas.</p>
+<p>Segundo, há apenas dez unidades tratadas, o que limita a precisão e a validade de aproximações assintóticas. Os intervalos apresentados devem ser lidos como diagnósticos, não como garantia de inferência exata. Uma versão confirmatória deveria empregar testes de permutação ou procedimentos adequados a poucos grupos tratados.</p>
+<p>Terceiro, o programa anterior não fornece um pré-desfecho perfeitamente comparável. Transferência monetária e vale para retirada de botijão são mecanismos diferentes. O placebo histórico informa sobre trajetórias de cobertura social, mas não identifica a tendência contrafactual das retiradas.</p>
+<p>Quarto, os registros da CGU contemplam retiradas observadas, não o universo completo de vales emitidos, expirados, cancelados ou não utilizados. A incorporação do VIS DATA melhora o denominador administrativo, mas não permite acompanhar coortes individuais de emissão até o desfecho final.</p>
+<p>Quinto, pode haver interferência entre municípios. Famílias podem utilizar redes de revendas situadas fora do município de residência, e expansão de estoque ou credenciamento em uma localidade pode afetar localidades vizinhas, violando versões estritas da hipótese de não interferência (HUDGENS; HALLORAN, 2008).</p>
+<p>Por fim, os achados dizem respeito à implantação operacional nas capitais com alguma comparabilidade observável. Eles não estimam efeitos sobre consumo domiciliar, insegurança energética, saúde ou renda disponível.</p>
+<h2>9 Conclusão</h2>
+<p>Este estudo investigou se as ondas de implantação do Gás do Povo poderiam sustentar uma avaliação baseada em DAG, escore de propensão e diferenças-em-diferenças. A resposta é matizada. A cronologia administrativa oferece um contraste real entre dez capitais antecipadas e dezessete capitais posteriores; entretanto, a sobreposição limitada, o balanceamento incompleto e a inexistência de pré-tendências observáveis do mesmo desfecho impedem que o DiD curto seja tratado como estimativa causal substantiva.</p>
+<p>O pareamento por vizinho próximo mostrou-se particularmente inadequado, ao conservar apenas dois pares e agravar o desequilíbrio. A ponderação por sobreposição preservou mais informação e reduziu as diferenças observadas, mas não alcançou balanceamento suficiente. O DiD ponderado captou um aumento expressivo de emissões e retiradas, porém esse aumento traduz essencialmente a abertura administrativa do programa.</p>
+<p>Em consequência, o artigo recomenda que as estimativas sejam apresentadas como evidência da implantação operacional imediata, e não como efeito do Gás do Povo sobre bem-estar. Uma agenda futura requer documentação dos critérios de escolha das capitais, histórico de credenciamento de revendas, dados de vales expirados e não utilizados e, sobretudo, um desfecho comparável em múltiplos períodos anteriores. A principal lição é metodológica: reconhecer a insuficiência do contrafactual não enfraquece a avaliação; ao contrário, preserva sua integridade científica.</p>
+<h2>Declaração de uso de inteligência artificial</h2>
+<p>Ferramentas de inteligência artificial generativa foram utilizadas como apoio à organização da estrutura textual, à revisão linguística e à elaboração de código para processamento e visualização dos dados. A definição da pergunta de pesquisa, as decisões metodológicas, a validação das bases, a interpretação dos resultados e a responsabilidade pelo conteúdo permanecem sob supervisão do autor. Nenhuma referência ou evidência foi incorporada sem verificação nas fontes correspondentes.</p>
+<h2>Referências</h2>
+<p>ABADIE, Alberto. Semiparametric difference-in-differences estimators. <em>The Review of Economic Studies</em>, v. 72, n. 1, p. 1–19, 2005. DOI: <a href="https://doi.org/10.1111/0034-6527.00321">https://doi.org/10.1111/0034-6527.00321</a>.</p>
+<p>AUSTIN, Peter C. An introduction to propensity score methods for reducing the effects of confounding in observational studies. <em>Multivariate Behavioral Research</em>, v. 46, n. 3, p. 399–424, 2011. DOI: <a href="https://doi.org/10.1080/00273171.2011.568786">https://doi.org/10.1080/00273171.2011.568786</a>.</p>
+<p>BRASIL. Presidência da República. Casa Civil. <em>Avaliação de políticas públicas: guia prático de análise ex post</em>. Brasília, DF: Casa Civil, 2018. v. 2.</p>
+<p>BRASIL. Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome. <em>Informe Gás do Povo nº 01</em>. Brasília, DF: MDS, 2025. Disponível em: <a href="https://www.gov.br/mds/pt-br/acoes-e-programas/gas-do-povo/informes/informe-gas-do-povo-no01">https://www.gov.br/mds/pt-br/acoes-e-programas/gas-do-povo/informes/informe-gas-do-povo-no01</a>. Acesso em: 25 dez. 2026.</p>
+<p>BRASIL. Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome. <em>Informe Gás do Povo nº 02</em>. Brasília, DF: MDS, 2026. Disponível em: <a href="https://www.gov.br/mds/pt-br/acoes-e-programas/gas-do-povo/informes/informe-gas-do-povo-no02">https://www.gov.br/mds/pt-br/acoes-e-programas/gas-do-povo/informes/informe-gas-do-povo-no02</a>. Acesso em: 25 dez. 2026.</p>
+<p>CALLAWAY, Brantly; SANT’ANNA, Pedro H. C. Difference-in-differences with multiple time periods. <em>Journal of Econometrics</em>, v. 225, n. 2, p. 200–230, 2021. DOI: <a href="https://doi.org/10.1016/j.jeconom.2020.12.001">https://doi.org/10.1016/j.jeconom.2020.12.001</a>.</p>
+<p>COLE, Stephen R. et al. Illustrating bias due to conditioning on a collider. <em>International Journal of Epidemiology</em>, v. 39, n. 2, p. 417–420, 2010. DOI: <a href="https://doi.org/10.1093/ije/dyp334">https://doi.org/10.1093/ije/dyp334</a>.</p>
+<p>CONLEY, Timothy G.; TABER, Christopher R. Inference with “difference in differences” with a small number of policy changes. <em>The Review of Economics and Statistics</em>, v. 93, n. 1, p. 113–125, 2011.</p>
+<p>CRUMP, Richard K. et al. Dealing with limited overlap in estimation of average treatment effects. <em>Biometrika</em>, v. 96, n. 1, p. 187–199, 2009.</p>
+<p>CUNNINGHAM, Scott. <em>Causal inference: the mixtape</em>. New Haven: Yale University Press, 2021.</p>
+<p>FACURE, Matheus. <em>Causal inference for the brave and true</em>. [S. l.], [s. d.]. Disponível em: <a href="https://matheusfacure.github.io/python-causality-handbook/landing-page.html">https://matheusfacure.github.io/python-causality-handbook/landing-page.html</a>. Acesso em: 25 dez. 2026.</p>
+<p>FERMAN, Bruno; PINTO, Cristine. Inference in differences-in-differences with few treated groups and heteroskedasticity. <em>The Review of Economics and Statistics</em>, v. 101, n. 3, p. 452–467, 2019.</p>
+<p>GERTLER, Paul J. et al. <em>Avaliação de impacto na prática</em>. 2. ed. Washington, DC: Banco Interamericano de Desenvolvimento; Banco Mundial, 2018.</p>
+<p>GOODMAN-BACON, Andrew. Difference-in-differences with variation in treatment timing. <em>Journal of Econometrics</em>, v. 225, n. 2, p. 254–277, 2021.</p>
+<p>GREENLAND, Sander; PEARL, Judea; ROBINS, James M. Causal diagrams for epidemiologic research. <em>Epidemiology</em>, v. 10, n. 1, p. 37–48, 1999.</p>
+<p>HUDGENS, Michael G.; HALLORAN, M. Elizabeth. Toward causal inference with interference. <em>Journal of the American Statistical Association</em>, v. 103, n. 482, p. 832–842, 2008.</p>
+<p>HUNTINGTON-KLEIN, Nick. <em>The effect: an introduction to research design and causality</em>. Boca Raton: CRC Press, 2022.</p>
+<p>KING, Gary; NIELSEN, Richard. Why propensity scores should not be used for matching. <em>Political Analysis</em>, v. 27, n. 4, p. 435–454, 2019.</p>
+<p>LI, Fan; MORGAN, Kari Lock; ZASLAVSKY, Alan M. Balancing covariates via propensity score weighting. <em>Journal of the American Statistical Association</em>, v. 113, n. 521, p. 390–400, 2018.</p>
+<p>PEARL, Judea. <em>Causality: models, reasoning, and inference</em>. 2. ed. Cambridge: Cambridge University Press, 2009.</p>
+<p>ROSENBAUM, Paul R.; RUBIN, Donald B. The central role of the propensity score in observational studies for causal effects. <em>Biometrika</em>, v. 70, n. 1, p. 41–55, 1983.</p>
+<p>ROTH, Jonathan. Pretest with caution: event-study estimates after testing for parallel trends. <em>American Economic Review: Insights</em>, v. 4, n. 3, p. 305–322, 2022.</p>
+<p>ROTH, Jonathan et al. What’s trending in difference-in-differences? A synthesis of the recent econometrics literature. <em>Journal of Econometrics</em>, v. 235, n. 2, p. 2218–2244, 2023.</p>
+<p>STUART, Elizabeth A. Matching methods for causal inference: a review and a look forward. <em>Statistical Science</em>, v. 25, n. 1, p. 1–21, 2010.</p>
+<p>SUN, Liyang; ABRAHAM, Sarah. Estimating dynamic treatment effects in event studies with heterogeneous treatment effects. <em>Journal of Econometrics</em>, v. 225, n. 2, p. 175–199, 2021.</p>
+<blockquote>
+<p>A base bibliográfica ampliada e comentada está disponível em <a href="../REFERENCIAS.md"><code>REFERENCIAS.md</code></a>.</p>
+</blockquote></body></html>

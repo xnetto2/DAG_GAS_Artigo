@@ -1,0 +1,2 @@
+﻿# Identificação
+O registro de pagamento monetário não equivale a uma retirada. Não há vinculação individual entre regimes. Sem controle nacional, a regressão segmentada mede descontinuidade de registro e não impacto. HAC de uma defasagem sobre observações ordenadas aproxima a dependência serial, inclusive na lacuna da transição. Apenas quatro pontos pós; intervalos assintóticos exploratórios. PSM e DiD das capitais não identificam efeito nacional.

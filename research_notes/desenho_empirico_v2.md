@@ -1,0 +1,2 @@
+﻿# Desenho empírico
+Comparação descritiva de cortes administrativos repetidos. Unidade: município–competência. IER = média de famílias em abril, junho, agosto e outubro de 2026 dividida pela média dos mesmos meses de 2025. As regiões usam razão de somas das médias. Brasil integral inclui também registros fora do suporte do IER. A comparação das capitais é secundária e reutiliza os diagnósticos da primeira versão.
